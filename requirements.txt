@@ -1,0 +1,12 @@
+# Reproducible env for ecg-readable-substrate (embedding extraction + downstream dictionary).
+# Built once on the UTwente login node by code/hpc/env_build.sh; also works locally (CPU torch).
+# torch from PyPI ships a CUDA build on Linux (cluster GPU) and a CPU build on macOS (local).
+torch>=2.1
+numpy>=1.24,<3
+scipy>=1.10
+pandas>=2.0
+scikit-learn>=1.3
+wfdb>=4.1
+huggingface_hub>=0.23
+einops>=0.7          # ST-MEM ViT encoder (vendored) - pure python
+matplotlib>=3.7      # Stage-7 figure regeneration (code/figures/) from the results json

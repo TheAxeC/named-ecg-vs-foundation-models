@@ -1,0 +1,8 @@
+# Generated, cached, and dead-end files - not part of this deposit.
+results/
+figures/*.pdf
+attic/
+.secrets/
+__pycache__/
+*.npy
+*.npz
