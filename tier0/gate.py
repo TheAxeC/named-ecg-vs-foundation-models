@@ -30,7 +30,7 @@ from sklearn.model_selection import StratifiedKFold
 HOME = os.path.expanduser("~")
 EMB = os.path.join(HOME, "data/ecg-readable-substrate/emb/mimic_ecgfounder_500hz.npz")
 HOSP = os.path.join(HOME, "data/mimic-iv/hosp")
-ZIP = os.environ.get("MIMIC_ECG_ZIP", os.path.join(HOME, "data/archive/mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0.zip"))
+ZIP = os.environ.get("MIMIC_ECG_ZIP", os.path.join(HOME, "data/mimic-ecg/mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0.zip"))
 INNER = "mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0"
 MIN_SILO = 500          # min subjects for a cart to count as its own silo
 SEED = 0

@@ -45,8 +45,8 @@ MDL="$HOME/models/ecg-readable-substrate"
 #     d('Edoardo-BS/hubert-ecg-base','model.safetensors'); \
 #     d('riccardolunelli/xECG_base_model_v1','model.safetensors')"
 # (3) Raw, credentialed data:
-[ -f "$HOME/data/archive/mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0.zip" ] \
-  || fail "MIMIC-IV-ECG matched-subset zip" "obtain from PhysioNet -> ~/data/archive/ (see code/README Data)"
+[ -f "$HOME/data/mimic-ecg/mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0.zip" ] \
+  || fail "MIMIC-IV-ECG matched-subset zip" "obtain from PhysioNet -> ~/data/mimic-ecg/ (see code/README Data)"
 [ -d "$HOME/data/code15" ]        || fail "CODE-15 HDF5 traces + exams.csv" "obtain CODE-15 -> ~/data/code15/ (see code/README Data)"
 [ -d "$HOME/data/mimic-iv/hosp" ] || fail "MIMIC-IV hosp module (patients/admissions)" "obtain from PhysioNet -> ~/data/mimic-iv/hosp/"
 

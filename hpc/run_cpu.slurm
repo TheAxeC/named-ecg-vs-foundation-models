@@ -16,7 +16,7 @@ export ENV_NAME="${ENV_NAME:-ecgrs_cpu_env}"    # analyses need no torch -> smal
 source hpc/env_stage.sh          # stage the venv to /local, set PYTHONPATH + PY=/usr/bin/python3
 source hpc/scratch.sh            # per-job /local/<jobid> scratch: TMPDIR off NFS + mandatory cleanup trap
 export PYTHONUNBUFFERED=1 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8
-export MIMIC_ECG_ZIP="${MIMIC_ECG_ZIP:-$HOME/data/archive/mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0.zip}"
+export MIMIC_ECG_ZIP="${MIMIC_ECG_ZIP:-$HOME/data/mimic-ecg/mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0.zip}"
 SCRIPT="${1:?usage: sbatch run_cpu.slurm <path/to/script.py> [args...]}"
 echo "##### RUN $SCRIPT ${*:2} on $(hostname) #####"; date
 "$PY" -u "$SCRIPT" "${@:2}"

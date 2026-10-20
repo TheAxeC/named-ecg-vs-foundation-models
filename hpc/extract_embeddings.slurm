@@ -22,9 +22,9 @@ cd "$HOME/projects/ecg-readable-substrate/code"
 export PYTHONUNBUFFERED=1 OMP_NUM_THREADS=8
 export HF_HUB_OFFLINE=1        # compute nodes have NO internet; the checkpoint is pre-staged by run_all.sh on the login node
 # Cluster data locations. PTB-XL is at the default ~/data/ptb-xl (csv + records100; the extractor
-# upsamples 100->500 for ECGFounder). The MIMIC zip lives under data/archive/ here (config looks in
-# ~/downloads), so point at it. $HOME-based, overridable, no hardcoded user path.
-export MIMIC_ECG_ZIP="${MIMIC_ECG_ZIP:-$HOME/data/archive/mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0.zip}"
+# upsamples 100->500 for ECGFounder). The MIMIC zip lives in its dataset's folder, ~/data/mimic-ecg/,
+# which the config also searches first. $HOME-based, overridable, no hardcoded user path.
+export MIMIC_ECG_ZIP="${MIMIC_ECG_ZIP:-$HOME/data/mimic-ecg/mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0.zip}"
 DATASET="${1:-ptbxl}"
 echo "##### GPU #####"; nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | head -1
 echo "##### EXTRACT $DATASET (ECGFounder 1024-d) #####"; date

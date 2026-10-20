@@ -37,16 +37,20 @@ def ptbxl_dir() -> Path:
 
 
 def mimic_zip() -> Path:
-    """The MIMIC-IV-ECG matched-subset zip. Override with $MIMIC_ECG_ZIP; else search common spots."""
+    """The MIMIC-IV-ECG matched-subset zip. Override with $MIMIC_ECG_ZIP; else search common spots.
+
+    data_root()/mimic-ecg, the dataset's own folder, is the canonical location and is searched first.
+    """
     env = os.environ.get("MIMIC_ECG_ZIP")
     if env:
         return Path(env)
-    for cand in (_home() / "downloads" / MIMIC_ZIP_NAME,
+    for cand in (data_root() / "mimic-ecg" / MIMIC_ZIP_NAME,
+                 _home() / "downloads" / MIMIC_ZIP_NAME,
                  _home() / "Downloads" / MIMIC_ZIP_NAME,
                  data_root() / MIMIC_ZIP_NAME):
         if cand.exists():
             return cand
-    return _home() / "downloads" / MIMIC_ZIP_NAME     # canonical default (for the loud error message)
+    return data_root() / "mimic-ecg" / MIMIC_ZIP_NAME   # canonical default (for the loud error message)
 
 
 def cache_dir() -> Path:

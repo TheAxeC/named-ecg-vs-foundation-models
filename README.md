@@ -28,7 +28,7 @@ The four Stage-6 scripts emit every manuscript number to `hpc/logs/` AND to `res
 ## Prerequisites (shipping-impossible; obtain these, the script checks for them)
 
 Credentialed / large data (out of tree):
-- MIMIC-IV-ECG matched-subset zip at `~/data/archive/` (PhysioNet DUA).
+- MIMIC-IV-ECG matched-subset zip at `~/data/mimic-ecg/` (PhysioNet DUA).
 - CODE-15 HDF5 traces + `exams.csv` at `~/data/code15/`.
 - MIMIC-IV hosp module (`patients`, `admissions`) at `~/data/mimic-iv/hosp/` (for the one-year mortality label).
 
@@ -100,3 +100,5 @@ cp code/figures/fig_forest.pdf code/figures/fig_schematic.pdf manuscript/figs/
 - `tier0/gate.py`, `tier0/gate2.py`: the federated cross-site transport NO-GO record (dead-end, kept runnable per the dead-end-code rule; not part of the paper). `gate.py` also yields the reusable dense mortality ceiling (AUROC 0.740).
 - `substrate/nonlin_fair.py`, `develop.py`, `reform*.py`, `feature_select.py`, `cert_small.py`, etc.: the Direction-B "certified readable substrate" arc that seeded this paper (the certificate + named-feature parity came from it). Superseded by the benchmark pipeline above; `nonlin_fair.py` specifically is replaced by `contrasts.py` (it used a different feature bank and was not in `run_all.sh`).
 - Generated `results/` / `figures/` are excluded from the public deposit via `.depositignore`; embedding caches live out of tree at `$ECG_EMB_DIR` (default `~/data/ecg-readable-substrate/emb/`).
+
+License: MIT (`LICENSE`).

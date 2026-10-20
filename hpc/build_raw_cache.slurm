@@ -14,7 +14,7 @@ export ENV_NAME=ecgrs_cpu_env
 source hpc/env_stage.sh
 source hpc/scratch.sh            # per-job /local/<jobid> scratch: TMPDIR off NFS + mandatory cleanup trap
 export PYTHONUNBUFFERED=1
-export MIMIC_ECG_ZIP="${MIMIC_ECG_ZIP:-$HOME/data/archive/mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0.zip}"
+export MIMIC_ECG_ZIP="${MIMIC_ECG_ZIP:-$HOME/data/mimic-ecg/mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0.zip}"
 DS="${1:?usage: sbatch --array=0-N build_raw_cache.slurm <mimic|code15> <nshards>}"
 N="${2:?nshards}"
 echo "##### RAW CACHE $DS shard ${SLURM_ARRAY_TASK_ID:-0}/$N on $(hostname) #####"; date
